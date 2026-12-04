@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Daily Habit Tracker — build good habits one day at a time, with streaks and a 14-day history. Data stays in your browser.">
+  <title>Daily Habit Tracker — Small steps, every day</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <span class="badge">✅ Habits · No account needed</span>
+      <h1>Daily <span>Habit Tracker</span></h1>
+      <p>Pick a few habits, tick them off each day, and watch the streak grow. <br><em>Theo dõi thói quen hằng ngày — tick mỗi ngày, giữ chuỗi streak không đứt.</em></p>
+      <div class="stats">
+        <div class="stat"><b id="statDone">0 / 0</b><span>done today</span></div>
+        <div class="stat"><b id="statStreak">0 days</b><span>longest current streak</span></div>
+        <div class="stat"><b id="statWeek">0</b><span>check-ins last 7 days</span></div>
+        <div class="stat"><b id="statTotal">0</b><span>total check-ins</span></div>
+      </div>
+      <div class="today-bar">
+        <strong id="todayLabel">Today</strong>
+        <span id="todayNote">Add your first habit below to start a streak.</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="card form-card">
+        <h2>Add a habit</h2>
+        <form id="habitForm">
+          <label>Habit name
+            <input type="text" id="nameInput" maxlength="60" placeholder="e.g. Read 20 minutes" required autocomplete="off">
+          </label>
+          <label>Icon
+            <select id="iconInput">
+              <option value="💧">💧 Water</option>
+              <option value="🏃">🏃 Exercise</option>
+              <option value="📖">📖 Reading</option>
+              <option value="😴">😴 Sleep early</option>
+              <option value="🧘">🧘 Meditation</option>
+              <option value="🥗">🥗 Healthy food</option>
+              <option value="✍️">✍️ Writing</option>
+              <option value="🎵">🎵 Practice music</option>
+              <option value="💻">💻 Code 30 min</option>
+              <option value="🚫">🚫 Break a bad habit</option>
+            </select>
+          </label>
+          <label>Colour
+            <select id="colorInput">
+              <option value="#34d399">Green</option>
+              <option value="#38bdf8">Blue</option>
+              <option value="#fbbf24">Yellow</option>
+              <option value="#f472b6">Pink</option>
+              <option value="#a78bfa">Purple</option>
+              <option value="#fb923c">Orange</option>
+            </select>
+          </label>
+          <button class="btn primary" type="submit">+ Add habit</button>
+        </form>
+        <div class="quick">
+          <span>Quick add:</span>
+          <button class="chip" type="button" data-quick="💧|Drink 2L of water">💧 Drink 2L of water</button>
+          <button class="chip" type="button" data-quick="🏃|Exercise 30 minutes">🏃 Exercise 30 minutes</button>
+          <button class="chip" type="button" data-quick="📖|Read 20 minutes">📖 Read 20 minutes</button>
+          <button class="chip" type="button" data-quick="😴|Sleep before 23:00">😴 Sleep before 23:00</button>
+          <button class="chip" type="button" data-quick="🧘|Meditate 10 minutes">🧘 Meditate 10 minutes</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-head">
+          <h2>Your habits</h2>
+          <span class="muted" id="habitCount"></span>
+        </div>
+        <ul class="list" id="habitList"></ul>
+        <p class="muted" id="emptyNote">No habits yet — add one above, or tap a quick-add button.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Everything is saved in this browser (<code>localStorage</code>) — nothing is uploaded, no account, no API key. Streaks use your local date.</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
